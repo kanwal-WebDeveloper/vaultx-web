@@ -1,0 +1,27 @@
+# Render Blueprint for VaultX Web Edition by Glophins (MongoDB Atlas Production)
+# Note:
+# - If you upload vaultx-web/ as a subfolder inside an existing GitHub repo and copy this file to the repo root, keep `rootDir: vaultx-web`.
+# - If the GitHub repo root IS the contents of vaultx-web/, set `rootDir: .` or remove `rootDir`.
+services:
+  - type: web
+    name: glophins-vaultx-web
+    runtime: node
+    rootDir: vaultx-web
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: VAULTX_TRUST_PROXY
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: vaultx_web
+      - key: SESSION_IDLE_MINUTES
+        value: "30"
+      - key: ALLOWED_ORIGIN
+        sync: false
